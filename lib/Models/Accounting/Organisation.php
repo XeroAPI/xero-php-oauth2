@@ -394,29 +394,6 @@ class Organisation implements ModelInterface, ArrayAccess
     const ORGANISATION_ENTITY_TYPE_LLC = 'LLC';
     const ORGANISATION_ENTITY_TYPE_NOTLLC = 'NOTLLC';
     const ORGANISATION_ENTITY_TYPE_UNSPECIFIED = 'UNSPECIFIED';
-    const MODEL_CLASS_DEMO = 'DEMO';
-    const MODEL_CLASS_TRIAL = 'TRIAL';
-    const MODEL_CLASS_STARTER = 'STARTER';
-    const MODEL_CLASS_STANDARD = 'STANDARD';
-    const MODEL_CLASS_PREMIUM = 'PREMIUM';
-    const MODEL_CLASS_PREMIUM_20 = 'PREMIUM_20';
-    const MODEL_CLASS_PREMIUM_50 = 'PREMIUM_50';
-    const MODEL_CLASS_PREMIUM_100 = 'PREMIUM_100';
-    const MODEL_CLASS_LEDGER = 'LEDGER';
-    const MODEL_CLASS_GST_CASHBOOK = 'GST_CASHBOOK';
-    const MODEL_CLASS_NON_GST_CASHBOOK = 'NON_GST_CASHBOOK';
-    const MODEL_CLASS_ULTIMATE = 'ULTIMATE';
-    const MODEL_CLASS_LITE = 'LITE';
-    const MODEL_CLASS_ULTIMATE_10 = 'ULTIMATE_10';
-    const MODEL_CLASS_ULTIMATE_20 = 'ULTIMATE_20';
-    const MODEL_CLASS_ULTIMATE_50 = 'ULTIMATE_50';
-    const MODEL_CLASS_ULTIMATE_100 = 'ULTIMATE_100';
-    const MODEL_CLASS_IGNITE = 'IGNITE';
-    const MODEL_CLASS_GROW = 'GROW';
-    const MODEL_CLASS_COMPREHENSIVE = 'COMPREHENSIVE';
-    const MODEL_CLASS_SIMPLE = 'SIMPLE';
-    const MODEL_CLASS_BASICLITE = 'BASICLITE';
-    const MODEL_CLASS_ULTRA = 'ULTRA';
     const EDITION_BUSINESS = 'BUSINESS';
     const EDITION_PARTNER = 'PARTNER';
     
@@ -557,40 +534,6 @@ class Organisation implements ModelInterface, ArrayAccess
      *
      * @return string[]
      */
-    public function getClassAllowableValues()
-    {
-        return [
-            self::MODEL_CLASS_DEMO,
-            self::MODEL_CLASS_TRIAL,
-            self::MODEL_CLASS_STARTER,
-            self::MODEL_CLASS_STANDARD,
-            self::MODEL_CLASS_PREMIUM,
-            self::MODEL_CLASS_PREMIUM_20,
-            self::MODEL_CLASS_PREMIUM_50,
-            self::MODEL_CLASS_PREMIUM_100,
-            self::MODEL_CLASS_LEDGER,
-            self::MODEL_CLASS_GST_CASHBOOK,
-            self::MODEL_CLASS_NON_GST_CASHBOOK,
-            self::MODEL_CLASS_ULTIMATE,
-            self::MODEL_CLASS_LITE,
-            self::MODEL_CLASS_ULTIMATE_10,
-            self::MODEL_CLASS_ULTIMATE_20,
-            self::MODEL_CLASS_ULTIMATE_50,
-            self::MODEL_CLASS_ULTIMATE_100,
-            self::MODEL_CLASS_IGNITE,
-            self::MODEL_CLASS_GROW,
-            self::MODEL_CLASS_COMPREHENSIVE,
-            self::MODEL_CLASS_SIMPLE,
-            self::MODEL_CLASS_BASICLITE,
-            self::MODEL_CLASS_ULTRA,
-        ];
-    }
-    
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
     public function getEditionAllowableValues()
     {
         return [
@@ -695,14 +638,6 @@ class Organisation implements ModelInterface, ArrayAccess
         if (!is_null($this->container['organisation_entity_type']) && !in_array($this->container['organisation_entity_type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'organisation_entity_type', must be one of '%s'",
-                implode("', '", $allowedValues)
-            );
-        }
-
-        $allowedValues = $this->getClassAllowableValues();
-        if (!is_null($this->container['class']) && !in_array($this->container['class'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value for 'class', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -1549,21 +1484,12 @@ class Organisation implements ModelInterface, ArrayAccess
     /**
      * Sets class
      *
-     * @param string|null $class Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)
+     * @param string|null $class Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid.
      *
      * @return $this
      */
     public function setClass($class)
     {
-        $allowedValues = $this->getClassAllowableValues();
-        if (!is_null($class) && !in_array($class, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'class', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
 
         $this->container['class'] = $class;
 
