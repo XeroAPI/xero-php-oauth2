@@ -22,7 +22,7 @@
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "guzzlehttp/guzzle": "^6.2 | ^7.0",
+        "guzzlehttp/guzzle": "^6.2 || ^7.0 || ^8.0",
         "league/oauth2-client": "^2.5.0",
         "firebase/php-jwt": "^7.0"
     },
@@ -31,6 +31,7 @@
         "friendsofphp/php-cs-fixer": "^3.60"
     },
     "autoload": {
+        "files": ["lib/guzzle_json.php"],
         "psr-4": { "XeroAPI\\XeroPHP\\" : "lib/" }
     },
     "autoload-dev": {
